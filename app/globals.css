@@ -1,13 +1,35 @@
+@import 'modern-normalize';
+
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --main-text: #101828;
+  --text: #475467;
+  --text-placeholder: #6c717b;
+  --inputs: #f7f7f7;
+  --badges: #f2f4f7;
+  --gray-light: #dadde1;
+  --button: #e44848;
+  --button-hover: #d84343;
+  --rating: #ffc531;
+
+  --font-family: 'Inter', sans-serif;
+  --bold: 600;
+  --medium: 500;
+  --regular: 400;
+
+  --background-image: url('../public/hero.webp');
 }
 
-@media (prefers-color-scheme: dark) {
+@media (min-resolution: 2dppx) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background-image: url('../public/hero2@.webp');
   }
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0 auto;
 }
 
 html,
@@ -17,17 +39,11 @@ body {
 }
 
 body {
-  color: var(--foreground);
+  color: var(--main-text);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-family);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
 }
 
 a {
@@ -35,8 +51,10 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+button {
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
 }
