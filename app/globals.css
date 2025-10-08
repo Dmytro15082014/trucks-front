@@ -17,19 +17,18 @@
   --medium: 500;
   --regular: 400;
 
-  --background-image: url('../public/hero.webp');
+  --background-image: url('../public/image/hero.webp');
 }
 
 @media (min-resolution: 2dppx) {
   :root {
-    --background-image: url('../public/hero2@.webp');
+    --background-image: url('../public/image/hero2@.webp');
   }
 }
 
 * {
   box-sizing: border-box;
   padding: 0;
-  margin: 0 auto;
 }
 
 html,
@@ -39,11 +38,10 @@ body {
 }
 
 body {
+  position: relative;
   color: var(--main-text);
   background: var(--background);
   font-family: var(--font-family);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 a {

@@ -1,0 +1,44 @@
+.header {
+  background-color: var(--inputs);
+  border-bottom: 1px solid var(--badges);
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 450px;
+  margin: 0 auto;
+  max-width: 1440px;
+  padding: 0 64px;
+}
+
+.link {
+  position: absolute;
+  left: 128px;
+  display: block;
+  padding: 28px 0px;
+}
+
+.navList {
+  display: flex;
+  flex-direction: row;
+  gap: 32px;
+  margin: 0;
+}
+
+.navLink {
+  display: block;
+  padding: 24px 0;
+  font-weight: var(--medium);
+  font-size: 16px;
+  line-height: 150%;
+  text-align: center;
+  color: var(--main);
+}
