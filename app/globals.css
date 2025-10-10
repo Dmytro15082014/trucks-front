@@ -17,12 +17,12 @@
   --medium: 500;
   --regular: 400;
 
-  --background-image: url('../public/image/hero.webp');
+  --background-image: url('../public/images/hero.webp');
 }
 
 @media (min-resolution: 2dppx) {
   :root {
-    --background-image: url('../public/image/hero2@.webp');
+    --background-image: url('../public/images/hero2@.webp');
   }
 }
 

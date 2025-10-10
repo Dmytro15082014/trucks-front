@@ -8,5 +8,5 @@ export interface TrucksResponseProp {
 
 export async function getTrucks(): Promise<Camper[]> {
   const { data } = await nextServer.get<TrucksResponseProp>('/campers');
-  return data.items;
+  return data?.items ?? [];
 }

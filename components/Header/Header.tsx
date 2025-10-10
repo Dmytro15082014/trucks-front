@@ -7,7 +7,7 @@ const Header = () => {
       <nav className={css.nav}>
         <Link href={'/'} className={css.link}>
           <svg width={136} height={16}>
-            <use href={'/image/sprite.svg#icon-Logo-1'}></use>
+            <use href={'/images/sprite.svg#icon-icon-logo-1'}></use>
           </svg>
         </Link>
         <ul className={css.navList}>

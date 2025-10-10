@@ -1,0 +1,27 @@
+.catList {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 24px 0;
+}
+
+.cardCategory {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 100px;
+  padding: 12px 18px;
+  height: 44px;
+  background-color: var(--badges);
+}
+
+.cardText {
+  font-size: 16px;
+  line-height: 150%;
+  text-align: center;
+}
+
+.catLogo {
+  fill: var(--main-text);
+}
