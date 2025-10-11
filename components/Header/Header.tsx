@@ -1,7 +1,12 @@
+'use client';
 import Link from 'next/link';
 import css from './Header.module.css';
+import { useSetTruckStore } from '@/lib/store/store';
+import { getUrl } from '@/helper/helper';
 
 const Header = () => {
+  const { camper } = useSetTruckStore();
+  const query = getUrl(camper);
   return (
     <header className={css.header}>
       <nav className={css.nav}>
@@ -17,7 +22,7 @@ const Header = () => {
             </Link>
           </li>
           <li>
-            <Link href={'/catalog/filter'} className={css.navLink}>
+            <Link href={`/catalog/filter/${query}`} className={css.navLink}>
               Catalog
             </Link>
           </li>

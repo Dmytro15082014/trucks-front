@@ -2,11 +2,16 @@
 import Button from '@/components/UI/Button';
 import css from './page.module.css';
 import { useRouter } from 'next/navigation';
+import { useSetTruckStore } from '@/lib/store/store';
+import { getUrl } from '@/helper/helper';
 
 export default function Home() {
+  const { camper } = useSetTruckStore();
   const router = useRouter();
+
   const handleChangeRoute = () => {
-    router.push('/catalog/filter');
+    const query = getUrl(camper);
+    router.push(`/catalog/filter/${query}`);
   };
 
   return (
