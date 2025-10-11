@@ -8,8 +8,8 @@ type Prop = {
 export default function CatalogSidebar({ children, sidebar }: Prop) {
   return (
     <section className={css.container}>
-      <aside>{sidebar}</aside>
-      <div>{children}</div>
+      <aside className={css.sidebar}>{sidebar}</aside>
+      <div className={css.catalog}>{children}</div>
     </section>
   );
 }

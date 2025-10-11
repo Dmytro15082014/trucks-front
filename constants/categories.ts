@@ -11,3 +11,19 @@ export const camperCategoryKeys = [
   'gas',
   'water',
 ] as const;
+
+export const CategoriesKey = [
+  'transmission',
+  'engine',
+  'AC',
+  'bathroom',
+  'kitchen',
+  'TV',
+  'radio',
+  'refrigerator',
+  'microwave',
+  'gas',
+  'water',
+];
+
+export const FormTruck = ['alcove', 'fullyIntegrated', 'panelTruck'];

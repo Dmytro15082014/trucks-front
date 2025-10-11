@@ -3,5 +3,20 @@
   flex-direction: row;
   gap: 64px;
   margin: 0 auto;
-  padding: 48px 64px;
+  padding: 120px 64px;
+  align-items: flex-start;
+}
+.sidebar {
+  position: sticky;
+  top: 120px;
+  flex-shrink: 0;
+  width: 360px;
+  display: flex;
+  flex-direction: column;
+  align-self: flex-start;
+}
+
+.catalog {
+  flex: 1;
+  min-height: 200vh;
 }

@@ -29,3 +29,17 @@ export type Camper = {
     comment: string;
   }[];
 };
+
+export type Categories = [
+  'transmission',
+  'engine',
+  'AC',
+  'bathroom',
+  'kitchen',
+  'TV',
+  'radio',
+  'refrigerator',
+  'microwave',
+  'gas',
+  'water',
+];
