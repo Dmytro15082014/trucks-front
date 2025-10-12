@@ -6,7 +6,7 @@ export async function GET(
   { params }: { params: { id: string } }
 ) {
   try {
-    const id = params.id;
+    const id = await params.id;
     const res = await api.get(`/campers/${id}`);
     return NextResponse.json(res.data, { status: res.status });
   } catch (error) {
