@@ -1,5 +1,5 @@
 .details {
-  padding: 120px 64px 0 64px;
+  padding: 120px 64px 80px 64px;
   display: flex;
   flex-direction: column;
   margin: 0 auto;
@@ -23,14 +23,190 @@
   width: 100%;
 }
 .reviews {
-  margin: 8px 0;
+  margin: 8px 16px 16px 0;
   display: inline-flex;
 }
 .reviewLink:hover {
   text-decoration: underline;
 }
 .location {
-  margin: 8px 0;
+  margin: 8px 16px 16px 0;
+  display: inline-flex;
+  flex-shrink: 1;
+}
+.price {
+  margin: 0 0 28px 0;
+  font-family: var(--font-family);
+  font-weight: var(--bold);
+  font-size: 24px;
+  line-height: 133%;
+}
+.galleryList {
   display: flex;
-  gap: 4px;
+  flex-direction: row;
+  gap: 48px;
+  margin-bottom: 28px;
+}
+
+.detailsRender {
+  display: flex;
+  flex-direction: row;
+  margin-top: 44px;
+  gap: 40px;
+}
+.onRender {
+  min-width: 631px;
+  background-color: var(--inputs);
+  padding: 44px 52px;
+  border-radius: 10px;
+}
+
+.vehicle {
+  font-weight: var(--bold);
+  font-size: 20px;
+  line-height: 120%;
+  height: 48px;
+  border-bottom: 1px solid var(--gray-light);
+  margin-top: 100px;
+  margin-bottom: 24px;
+}
+.vehicleList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.vehicleItem {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+/*form*/
+.formBox {
+  min-width: 641px;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 527px;
+  margin: 0 auto;
+}
+
+.titleForm {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #6c6c6c;
+  margin-bottom: 12px;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  color: #6c6c6c;
+  font-weight: 500;
+}
+
+.input {
+  background-color: #f7f7f7;
+  border: none;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.textarea {
+  resize: none;
+  height: 100px;
+}
+
+.button {
+  background-color: #e44848;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: center;
+  transition: background 0.2s;
+}
+
+.button:hover {
+  background-color: #c73e3e;
+}
+
+/*tab*/
+.tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 60px;
+}
+
+.tabHeader {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.tabButton {
+  position: relative;
+  background: none;
+  border: none;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1b1b1b;
+  cursor: pointer;
+  padding-bottom: 8px;
+  transition: color 0.2s;
+}
+
+.tabButton:hover {
+  color: #e44848;
+}
+
+.active {
+  color: #e44848;
+}
+
+.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 3px;
+  background-color: #e44848;
+  border-radius: 2px;
+}
+
+.tabContent {
+  padding-top: 8px;
+}
+
+.featureList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.featureItem {
+  background: #f7f7f7;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.commentList {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
 }
