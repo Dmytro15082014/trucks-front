@@ -3,10 +3,10 @@ import { api } from '../../api';
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  context: { params: Promise<{ id: string }> }
 ) {
   try {
-    const id = await params.id;
+    const { id } = await context.params;
     const res = await api.get(`/campers/${id}`);
     return NextResponse.json(res.data, { status: res.status });
   } catch (error) {
