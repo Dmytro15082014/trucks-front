@@ -1,11 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { api } from '../../api';
 
-type Prop = {
-  params: { id: string };
-};
-
-export async function GET(request: NextRequest, { params }: Prop) {
+export async function GET(
+  request: NextRequest,
+  { params }: { params: { id: string } }
+) {
   try {
     const id = params.id;
     const res = await api.get(`/campers/${id}`);
