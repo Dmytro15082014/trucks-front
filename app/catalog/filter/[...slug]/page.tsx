@@ -18,7 +18,7 @@ const Catalog = async ({ slug }: Props) => {
 
   queryClient.prefetchQuery({
     queryKey: ['trucks', params],
-    queryFn: () => getTrucksServer(params),
+    queryFn: () => getTrucksServer(params, 1),
   });
 
   return (

@@ -13,8 +13,8 @@ export const camperCategoryKeys = [
 ] as const;
 
 export const CategoriesKey = [
-  'transmission',
-  'engine',
+  'automatic',
+  'petrol',
   'AC',
   'bathroom',
   'kitchen',

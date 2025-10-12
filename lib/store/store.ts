@@ -1,35 +1,42 @@
-import { Camper } from '@/types/types';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
+export interface CamperFilter {
+  location?: string;
+  form?: string;
+  equipment?: string[];
+  transmission?: string;
+  engine?: string;
+  page?: number;
+}
+
 type TruckStore = {
-  camper: Camper;
-  setCamper: (camper: Camper) => void;
+  camper: CamperFilter;
+  setCamper: (filters: Partial<CamperFilter>) => void;
   clearCamper: () => void;
 };
 
-const initialCamper: Camper = {
+const initialCamper: CamperFilter = {
   location: '',
+  form: '',
+  equipment: [],
+  page: 1,
 };
 
 export const useSetTruckStore = create<TruckStore>()(
   persist(
-    set => {
-      return {
-        camper: initialCamper,
-        setCamper: (filterCamper: Camper) => {
-          return set({ camper: filterCamper });
-        },
-        clearCamper: () => {
-          return set({ camper: initialCamper });
-        },
-      };
-    },
+    set => ({
+      camper: initialCamper,
+      setCamper: filters =>
+        set(state => ({
+          camper: { ...state.camper, ...filters },
+        })),
+
+      clearCamper: () => set({ camper: initialCamper }),
+    }),
     {
       name: 'trucks',
-      partialize: store => {
-        return { camper: store.camper };
-      },
+      partialize: store => ({ camper: store.camper }),
     }
   )
 );

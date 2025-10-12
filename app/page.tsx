@@ -6,10 +6,11 @@ import { useSetTruckStore } from '@/lib/store/store';
 import { getUrl } from '@/helper/helper';
 
 export default function Home() {
-  const { camper } = useSetTruckStore();
+  const { camper, clearCamper } = useSetTruckStore();
   const router = useRouter();
 
   const handleChangeRoute = () => {
+    clearCamper();
     const query = getUrl(camper);
     router.push(`/catalog/filter/${query}`);
   };

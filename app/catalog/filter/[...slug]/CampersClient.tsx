@@ -9,22 +9,30 @@ import css from '../../../../components/CamperClient/CamperClient.module.css';
 import Link from 'next/link';
 import { useSetTruckStore } from '@/lib/store/store';
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 
 const CampersClient = () => {
   const { camper } = useSetTruckStore();
   const [page, setPage] = useState<number>(1);
   const [allItems, setAllItems] = useState<Camper[]>([]);
+  const router = useRouter();
 
   const {
     data: items = [],
     isSuccess,
     isPending,
+    isError,
   } = useQuery<Camper[]>({
     queryKey: ['trucks', camper, page],
     queryFn: () => getTrucks(camper, page),
     refetchOnMount: false,
     placeholderData: keepPreviousData,
   });
+
+  useEffect(() => {
+    setAllItems([]);
+    setPage(1);
+  }, [camper]);
 
   useEffect(() => {
     if (isSuccess && items.length > 0) {
@@ -41,9 +49,21 @@ const CampersClient = () => {
     setPage(prev => prev + 1);
   };
 
+  const handleShowDetails = (id: string | undefined) => {
+    if (!id) return;
+    router.push(`/catalog/${id}`);
+    console.log(typeof id);
+  };
+
   return (
     <>
       <ul className={css.camperList}>
+        {isPending && <p>Loading campers...</p>}
+        {isError && (
+          <p className={css.errorText}>
+            Something went wrong. Please try again later.
+          </p>
+        )}
         {isSuccess &&
           allItems.map((truck: Camper) => (
             <li key={truck.id} className={css.camperItem}>
@@ -75,12 +95,16 @@ const CampersClient = () => {
                     <svg width={16} height={16}>
                       <use href={'/images/sprite.svg#icon-location'} />
                     </svg>
-                    {camper.location}
+                    {truck.location}
                   </p>
                 </div>
                 <p>{truck.description}</p>
                 <Category camper={truck} variant="card" />
-                <Button label={'Show more'} type={'button'}></Button>
+                <Button
+                  label={'Show more'}
+                  type={'button'}
+                  onClick={() => handleShowDetails(truck?.id)}
+                ></Button>
               </article>
             </li>
           ))}

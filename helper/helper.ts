@@ -1,6 +1,6 @@
-import { Camper } from '@/types/types';
+import { CamperFilter } from '@/lib/store/store';
 
-export function getUrl(camper: Camper) {
+export function getUrl(camper: CamperFilter) {
   const entries = Object.entries(camper).filter(
     ([, value]) => value !== undefined && value !== false
   );

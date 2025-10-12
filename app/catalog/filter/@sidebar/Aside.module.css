@@ -69,3 +69,7 @@
 .filterItem:hover {
   border: 1px solid var(--rating);
 }
+
+.formList {
+  margin-bottom: 40px;
+}

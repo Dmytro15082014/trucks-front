@@ -1,0 +1,36 @@
+.details {
+  padding: 120px 64px 0 64px;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  max-width: 1440px;
+}
+
+.errorText {
+  font-weight: var(--bold);
+  font-size: 24px;
+}
+.head {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 0;
+}
+.title {
+  margin: 0;
+  width: 100%;
+}
+.reviews {
+  margin: 8px 0;
+  display: inline-flex;
+}
+.reviewLink:hover {
+  text-decoration: underline;
+}
+.location {
+  margin: 8px 0;
+  display: flex;
+  gap: 4px;
+}
